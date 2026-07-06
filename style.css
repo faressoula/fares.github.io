@@ -237,6 +237,42 @@ body {
     line-height: 1.5;
 }
 
+/* --- Fully Written Individual Blog Post Pages --- */
+.blog-post {
+    width: 100%;
+}
+
+.post-header {
+    margin-bottom: 40px;
+}
+
+.post-meta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.post-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.post-body p {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    letter-spacing: -0.011em;
+    line-height: 1.65;
+}
+
 /* --- Structural Footer --- */
 .footer-container {
     width: 100%;
@@ -268,6 +304,10 @@ body {
     
     .timeline-meta {
         font-size: 12px;
+    }
+
+    .post-header h1 {
+        font-size: 28px;
     }
 }
 
