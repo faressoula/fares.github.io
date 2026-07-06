@@ -87,6 +87,44 @@ body {
     color: var(--text-primary);
 }
 
+/* --- Live Status Dot Components --- */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 1px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #34c759;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #34c759;
+    animation: pulse-status 2s infinite ease-in-out;
+}
+
+.status-text {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+@keyframes pulse-status {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
 /* --- Layout & Sections --- */
 .content-container {
     flex: 1;
@@ -192,9 +230,10 @@ body {
 }
 
 .timeline-item.has-image {
-    grid-template-columns: 140px 1fr 120px;
+    display: grid;
+    grid-template-columns: 140px 1fr 100px;
+    gap: 24px;
     align-items: start;
-    gap: 16px;
 }
 
 .timeline-item:first-child {
@@ -243,12 +282,13 @@ body {
     line-height: 1.5;
 }
 
-/* --- Milestone Image Integration Style --- */
+/* --- Milestone Image System --- */
 .timeline-image-wrapper {
-    width: 120px;
-    height: 120px;
-    display: flex;
-    justify-content: flex-end;
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    overflow: hidden;
+    display: block;
 }
 
 .timeline-inline-img {
@@ -256,7 +296,9 @@ body {
     height: 100%;
     object-fit: cover;
     border-radius: 6px;
+    border: 1px solid var(--border-color);
     background-color: var(--border-color);
+    transition: border-color var(--transition-speed) ease;
 }
 
 /* --- Fully Written Individual Blog Post Pages --- */
@@ -295,7 +337,7 @@ body {
     line-height: 1.65;
 }
 
-/* --- Structural Footer --- */
+/* --- Structural Footer & Studio Colophon --- */
 .footer-container {
     width: 100%;
     max-width: var(--max-width);
@@ -305,11 +347,24 @@ body {
     transition: border-color var(--transition-speed) ease;
 }
 
+.colophon-block {
+    padding-top: 40px;
+    margin-bottom: 24px;
+    max-width: 540px;
+}
+
+.colophon-block p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
 .footer-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 16px;
 }
 
 .footer-content p {
@@ -330,6 +385,17 @@ body {
 
 /* --- Responsive Adjustments --- */
 @media (max-width: 560px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .nav-left {
+        width: 100%;
+        justify-content: space-between;
+    }
+
     .projects-grid {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -343,14 +409,12 @@ body {
     
     .timeline-item.has-image {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
     }
     
     .timeline-image-wrapper {
-        width: 100%;
-        max-width: 160px;
-        height: 160px;
-        justify-content: flex-start;
+        width: 100px;
+        height: 100px;
     }
     
     .timeline-meta {
@@ -360,7 +424,7 @@ body {
     .post-header h1 {
         font-size: 28px;
     }
-    
+
     .footer-content {
         flex-direction: column;
         align-items: flex-start;
