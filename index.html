@@ -25,11 +25,17 @@
 <body>
 
     <nav class="nav-container">
-        <div class="nav-links">
-            <a href="index.html" class="active">Home</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#blog">Blog</a>
+        <div class="nav-left">
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#blog">Blog</a>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Available</span>
+            </div>
         </div>
         <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">Dark</button>
     </nav>
@@ -136,6 +142,7 @@
                     <span class="timeline-meta">July 2026</span>
                     <div class="timeline-content">
                         <h3><a href="the-asymmetry-of-intelligent-interfaces.html">The Asymmetry of Intelligent Interfaces</a></h3>
+                        <p class="timeline-subtitle">4 min read</p>
                         <p>Exploring how AI shifts our design primitives away from static grids toward fluid, containerless layouts built entirely on context and predictability.</p>
                     </div>
                 </article>
@@ -144,6 +151,7 @@
                     <span class="timeline-meta">May 2025</span>
                     <div class="timeline-content">
                         <h3><a href="designing-for-the-synthesized-view.html">Designing for the Synthesized View</a></h3>
+                        <p class="timeline-subtitle">3 min read</p>
                         <p>How spatial density engines and micro-navigation interfaces alter our perception of physical layouts, and the UI principles needed to structure real-time reality.</p>
                     </div>
                 </article>
@@ -152,6 +160,7 @@
                     <span class="timeline-meta">September 2024</span>
                     <div class="timeline-content">
                         <h3><a href="typography-in-the-age-of-high-density-data.html">Typography in the Age of High-Density Data</a></h3>
+                        <p class="timeline-subtitle">3 min read</p>
                         <p>A technical look into structural grid metrics and mathematical spacing required when human eyes process data side-by-side with localized models.</p>
                     </div>
                 </article>
@@ -161,6 +170,9 @@
     </main>
 
     <footer class="footer-container">
+        <div class="colophon-block">
+            <p>Colophon: Built by hand using semantic HTML5 and layout-preserving CSS variables. Set in clean Apple platform font scales. Hosted with encryption protocols natively on GitHub Pages.</p>
+        </div>
         <div class="footer-content">
             <p>&copy; 2026 • Designed with precision</p>
             <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
