@@ -191,6 +191,12 @@ body {
     transition: border-color var(--transition-speed) ease;
 }
 
+.timeline-item.has-image {
+    grid-template-columns: 140px 1fr 120px;
+    align-items: start;
+    gap: 16px;
+}
+
 .timeline-item:first-child {
     padding-top: 0;
 }
@@ -237,6 +243,22 @@ body {
     line-height: 1.5;
 }
 
+/* --- Milestone Image Integration Style --- */
+.timeline-image-wrapper {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.timeline-inline-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: var(--border-color);
+}
+
 /* --- Fully Written Individual Blog Post Pages --- */
 .blog-post {
     width: 100%;
@@ -246,7 +268,6 @@ body {
     margin-bottom: 48px;
 }
 
-/* Reduced size from 14px to 11px and applied technical tracking */
 .post-meta {
     font-size: 11px;
     color: var(--text-secondary);
@@ -265,7 +286,6 @@ body {
     color: var(--text-primary);
 }
 
-/* Increased paragraph margins to 32px to provide better spacing */
 .post-body p {
     font-size: 17px;
     font-weight: 400;
@@ -273,28 +293,6 @@ body {
     margin-bottom: 32px;
     letter-spacing: -0.011em;
     line-height: 1.65;
-}
-
-/* --- Minimalist Semantic Image Blocks --- */
-.post-image-block {
-    margin: 48px 0;
-    width: 100%;
-}
-
-.post-image-block img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 6px;
-    background-color: var(--border-color);
-}
-
-.post-image-block figcaption {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 12px;
-    text-align: left;
-    font-weight: 400;
 }
 
 /* --- Structural Footer --- */
@@ -307,10 +305,27 @@ body {
     transition: border-color var(--transition-speed) ease;
 }
 
-.footer-container p {
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+}
+
+.footer-content p {
     font-size: 12px;
     color: var(--text-secondary);
-    padding-top: 16px;
+}
+
+.footer-contact a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-speed) ease;
+}
+
+.footer-contact a:hover {
+    color: var(--text-secondary);
 }
 
 /* --- Responsive Adjustments --- */
@@ -326,6 +341,18 @@ body {
         padding: 20px 0;
     }
     
+    .timeline-item.has-image {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .timeline-image-wrapper {
+        width: 100%;
+        max-width: 160px;
+        height: 160px;
+        justify-content: flex-start;
+    }
+    
     .timeline-meta {
         font-size: 12px;
     }
@@ -334,8 +361,10 @@ body {
         font-size: 28px;
     }
     
-    .post-image-block {
-        margin: 32px 0;
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
 
