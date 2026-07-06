@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55HCM04NMR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-55HCM04NMR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Asymmetry of Intelligent Interfaces - Fares Soula</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="nav-container">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#education">Education</a>
+            <a href="index.html#blog" class="active">Blog</a>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">Dark</button>
+    </nav>
+
+    <main class="content-container">
+        <article class="blog-post">
+            <header class="post-header">
+                <span class="post-meta">July 2026 • Interface Design Philosophy</span>
+                <h1>The Asymmetry of Intelligent Interfaces</h1>
+            </header>
+            
+            <div class="post-body">
+                <p>For decades, interface design has been bound by the absolute certainty of the static grid. Designers crafted structured pixel frameworks, engineering teams locked down specific input fields, and users adjusted their thinking to match the software layout. It was a symmetric contract: software provided a fixed container, and humans supplied the deliberate inputs.</p>
+                
+                <p>Artificial intelligence completely shatters this symmetry. When an interface can predict intent, interpret natural language, and generate highly targeted structural data in real time, the concept of a rigid container becomes completely obsolete. The layout must adapt to the fluidity of the output rather than forcing the output to bend to a pre-built box.</p>
+                
+                <p>This introduces what I define as the Asymmetric Interface. Instead of symmetric balance across uniform columns, layouts now require dynamic, intentional asymmetry. Visual hierarchy is no longer a static choice; it is a temporary condition determined by live context. Complex settings menus dissolve entirely, replaced by highly modular blocks that appear precisely when needed and disappear into the background the moment their utility ends.</p>
+                
+                <p>As builders, our primary challenge changes fundamentally. We are no longer designing static pixels or predictable user flows. We are designing the underlying behavioral rules, algorithmic weights, and spatial parameters that allow an interface to restructure itself with complete precision, remaining entirely invisible until it matters most.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer-container">
+        <p>&copy; 2026 • Designed with precision</p>
+    </footer>
+
+    <script>
+        const localStorageTheme = localStorage.getItem('theme');
+        const systemSettingDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const toggleButton = document.getElementById('theme-toggle');
+        function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
+        let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleButton.innerText = currentTheme === 'dark' ? 'Light' : 'Dark';
+        toggleButton.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            toggleButton.innerText = newTheme === 'dark' ? 'Light' : 'Dark';
+            localStorage.setItem('theme', newTheme); currentTheme = newTheme;
+        });
+    </script>
+</body>
+</html>
