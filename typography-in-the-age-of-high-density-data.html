@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55HCM04NMR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-55HCM04NMR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography in the Age of High-Density Data - Fares Soula</title>
+    <meta name="description" content="Mathematical alignment, grid tracking, and typographic guidelines for systems rendering dense, real-time code environments.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="nav-container">
+        <div class="nav-left">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#education">Education</a>
+                <a href="index.html#blog" class="active">Blog</a>
+            </div>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+    </nav>
+
+    <main class="content-container">
+        <article class="blog-post">
+            <header class="post-header">
+                <span class="post-meta">September 2024 / Typography & Systems</span>
+                <h1>Typography in the Age of High-Density Data</h1>
+            </header>
+            
+            <div class="post-body">
+                <p>When user interfaces are engineered to display intense, rapidly refreshing data points directly alongside native computational models, the primary threat to the experience shifts entirely to cognitive exhaustion. When typography fails to properly balance layout density, the human eye instantly rejects the application system. The user loses their orientation within the data grid almost immediately.</p>
+                
+                <p>Managing this requires migrating away from traditional typeface scales used in standard marketing layouts. High-density interfaces require absolute mathematical precision in letter spacing, pixel tracking, and lineheight intervals. We must focus deeply on the structural mechanics of rendering geometry at miniature scales. Sub-pixel anti-aliasing details become critical foundations for extended screen interaction.</p>
+
+                <p>When layout spaces become crowded with thousands of concurrent monitoring outputs, line height metrics cannot be left to automatic browser interpretations. A strict baseline layout grid must rule the composition to ensure character loops never collide with surrounding visual tokens. Every single glyph must possess a distinct footprint to maintain scannability during deep technical analysis tasks.</p>
+                
+                <p>To preserve reading stamina, typefaces must implement perfectly engineered x-height proportions and clear counterforms to ensure letters remain entirely distinct from neighboring mathematical symbols. Furthermore, spatial layout frameworks must conform to absolute 8pt grids to guarantee alignment across volatile screen resolutions. This spatial control ensures column boundaries map beautifully across any display technology.</p>
+                
+                <p>Ultimately, premium typography across complex software products isn't an artistic decoration. It is a vital engineering primitive. By approaching layout hierarchies with absolute discipline, we ensure complex information environments look clean, remain highly scannable, and become a pleasure to use over hours of deep operation. Design precision is directly linked to layout utility.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <p>&copy; 2026 • Designed with precision</p>
+            <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const localStorageTheme = localStorage.getItem('theme');
+        const systemSettingDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const toggleButton = document.getElementById('theme-toggle');
+        function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
+        let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleButton.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme); currentTheme = newTheme;
+        });
+    </script>
+</body>
+</html>
