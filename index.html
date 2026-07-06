@@ -12,8 +12,10 @@
         <div class="nav-links">
             <a href="#home" class="active">Home</a>
             <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
             <a href="#blog">Blog</a>
         </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">Dark</button>
     </nav>
 
     <main class="content-container">
@@ -52,26 +54,88 @@
                 <div class="project-card">
                     <span class="project-category">Interface & System Design</span>
                     <h3>Aura Design System</h3>
-                    <p>A mathematically precise visual language designed around strict spatial rules and custom typography to unify platforms seamlessly.</p>
+                    <p>A mathematically precise visual language designed around strict spatial rules and custom typography to unify AI-driven components across deep software applications.</p>
                 </div>
 
                 <div class="project-card">
-                    <span class="project-category">Product Design</span>
-                    <h3>Premium E-Commerce Experiences</h3>
-                    <p>Optimizing high-traffic digital retail assets with high-end layouts, structured visual hierarchies, and flawless asset synchronization.</p>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-category">Mobile Engineering Concept</span>
+                    <span class="project-category">Mobile Engineering & AI</span>
                     <h3>Spatial Density Navigation</h3>
-                    <p>A micro-navigation application interface utilizing real-time spatial analytics to help users calculate and navigate crowded physical spaces.</p>
+                    <p>A micro-navigation application interface utilizing real-time predictive analytics and spatial computing models to dynamically navigate crowded physical spaces.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-category">Generative Interfaces</span>
+                    <h3>Dynamic Layout Engines</h3>
+                    <p>Architecting adaptive interfaces that restructure themselves using user intent and algorithmic weights, bridging the gap between static code and responsive intelligence.</p>
                 </div>
 
                 <div class="project-card">
                     <span class="project-category">Typography</span>
-                    <h3>Pulse Sans</h3>
-                    <p>A bespoke, geometrically balanced corporate typeface crafted to bridge the gap between technical data readability and brand identity.</p>
+                    <h3>SCS Pulse Sans</h3>
+                    <p>A bespoke, geometrically balanced typeface crafted to preserve pixel alignment and optimized for machine-generated data and automated text rendering.</p>
                 </div>
+
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Education Section -->
+        <section id="education" class="section-block">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline-list">
+                
+                <div class="timeline-item">
+                    <span class="timeline-meta">2026 — Present</span>
+                    <div class="timeline-content">
+                        <h3>University of Texas at Dallas</h3>
+                        <p class="timeline-subtitle">B.S. AI and Business Analytics &bull; Data Science concentration</p>
+                        <p>Focusing on the intersections of machine learning deployment, mathematical optimization models, and predictive data systems.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-meta">Completed</span>
+                    <div class="timeline-content">
+                        <h3>Associate of Science in Computer Science</h3>
+                        <p class="timeline-subtitle">Graduated with Honors &bull; Phi Theta Kappa</p>
+                        <p>Core foundations in data structures, algorithms, and structural software architecture paradigms.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Blog Section -->
+        <section id="blog" class="section-block">
+            <h2 class="section-title">Writing</h2>
+            <div class="timeline-list">
+                
+                <article class="timeline-item">
+                    <span class="timeline-meta">July 2026</span>
+                    <div class="timeline-content">
+                        <h3><a href="#">The Asymmetry of Intelligent Interfaces</a></h3>
+                        <p>Exploring how AI shifts our design primitives away from static grids toward fluid, containerless layouts built entirely on context and predictability.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <span class="timeline-meta">May 2026</span>
+                    <div class="timeline-content">
+                        <h3><a href="#">Designing for the Synthesized View</a></h3>
+                        <p>How spatial density engines and micro-navigation interfaces alter our perception of physical layouts, and the UI principles needed to structure real-time reality.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <span class="timeline-meta">March 2026</span>
+                    <div class="timeline-content">
+                        <h3><a href="#">Typography in the Age of High-Density Data</a></h3>
+                        <p>A technical look into structural grid metrics and mathematical spacing required when human eyes process data side-by-side with localized models.</p>
+                    </div>
+                </article>
 
             </div>
         </section>
@@ -81,5 +145,27 @@
         <p>&copy; 2026 &bull; Designed with precision</p>
     </footer>
 
+    <script>
+        const localStorageTheme = localStorage.getItem('theme');
+        const systemSettingDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const toggleButton = document.getElementById('theme-toggle');
+
+        function getInitialTheme() {
+            if (localStorageTheme) return localStorageTheme;
+            return systemSettingDark.matches ? 'dark' : 'light';
+        }
+
+        let currentTheme = getInitialTheme();
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleButton.innerText = currentTheme === 'dark' ? 'Light' : 'Dark';
+
+        toggleButton.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            toggleButton.innerText = newTheme === 'dark' ? 'Light' : 'Dark';
+            localStorage.setItem('theme', newTheme);
+            currentTheme = newTheme;
+        });
+    </script>
 </body>
 </html>
