@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-55HCM04NMR"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -14,7 +13,6 @@
     <title>Fares Soula | Product Design & AI Engineering</title>
     <meta name="description" content="Personal portfolio and manifesto of Fares Soula, focusing on the intersection of end-to-end product design, artificial intelligence interfaces, and spatial computing architectures.">
     
-    <!-- Open Graph / SEO Social Cards -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fares Soula | Product Design & AI Engineering">
     <meta property="og:description" content="Designing products that reduce friction, remove clutter, and focus on pure digital utility.">
@@ -37,11 +35,13 @@
                 <span class="status-text">v2.6.0 // STABLE</span>
             </div>
         </div>
-        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">Dark</button>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
     </nav>
 
     <main class="content-container">
-        <!-- Manifesto Section -->
         <section id="home" class="section-block">
             <header class="manifesto-header">
                 <h1>I want to build things that matter.</h1>
@@ -68,7 +68,6 @@
 
         <hr class="section-divider">
 
-        <!-- Projects Section -->
         <section id="projects" class="section-block">
             <h2 class="section-title">Selected Work</h2>
             <div class="projects-grid">
@@ -102,7 +101,6 @@
 
         <hr class="section-divider">
 
-        <!-- Education Section -->
         <section id="education" class="section-block">
             <h2 class="section-title">Education</h2>
             <div class="timeline-list">
@@ -135,7 +133,6 @@
 
         <hr class="section-divider">
 
-        <!-- Blog Section -->
         <section id="blog" class="section-block">
             <h2 class="section-title">Writing</h2>
             <div class="timeline-list">
@@ -187,11 +184,9 @@
         const toggleButton = document.getElementById('theme-toggle');
         function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
         let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
-        toggleButton.innerText = currentTheme === 'dark' ? 'Light' : 'Dark';
         toggleButton.addEventListener('click', () => {
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', newTheme);
-            toggleButton.innerText = newTheme === 'dark' ? 'Light' : 'Dark';
             localStorage.setItem('theme', newTheme); currentTheme = newTheme;
         });
     </script>
