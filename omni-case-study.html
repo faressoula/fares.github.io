@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55HCM04NMR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-55HCM04NMR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omni Use Case: A Reviewable Campaign Workflow - Fares Soula</title>
+    <meta name="description" content="An illustrative human-centered design case study of organizing a creative campaign in Omni, including information structure, task context, tool review, and product limits.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="nav-container">
+        <div class="nav-left">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#projects" class="active">Projects</a>
+                <a href="index.html#education">Education</a>
+                <a href="index.html#blog">Articles</a>
+            </div>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="19.78" x2="19.78" y2="18.36"></line></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+    </nav>
+
+    <main class="content-container">
+        <article class="blog-post case-study">
+            <header class="post-header">
+                <span class="post-meta">Omni Interface Suite / HCI &amp; workflow use case</span>
+                <h1>Preparing a Campaign Asset Set with Omni</h1>
+            </header>
+
+            <div class="case-study-body">
+                <p class="case-study-lede">This illustrative walkthrough applies a human-centered design lens to a creative campaign workflow: what each person needs to know, where the information lives, and which actions need review.</p>
+
+                <aside class="case-scope-note">
+                    <strong>Scope</strong>
+                    <p>This is a documented scenario, not a customer deployment or a report of measured results. Omni does not currently generate creative assets, connect to an AI provider, or integrate with Figma.</p>
+                </aside>
+
+                <section class="case-section">
+                    <h2>Scenario</h2>
+                    <p>A team is preparing a small campaign for a product launch: a web banner, a square social graphic, and a vertical story asset. The team needs to keep the approved product language, visual guidelines, source references, and export requirements close to the work. A creative lead owns the brief, a designer produces the assets, and a reviewer checks the final files.</p>
+                    <p>The problem Omni addresses in this scenario is coordination: keeping the current brief and its revisions together, making task boundaries visible, and requiring a person to review an external tool call before it is sent.</p>
+                </section>
+
+                <section class="case-section">
+                    <h2>People and responsibilities</h2>
+                    <div class="case-role-grid">
+                        <section>
+                            <h3>Creative lead</h3>
+                            <p>Creates the project, adds approved context, writes the deliverable brief, and updates it when requirements change.</p>
+                        </section>
+                        <section>
+                            <h3>Designer</h3>
+                            <p>Uses the brief to produce the actual files in the team's design tools. Asset creation and export happen outside Omni.</p>
+                        </section>
+                        <section>
+                            <h3>Reviewer</h3>
+                            <p>Checks the exported files against the brief and records any needed changes in the team's workflow.</p>
+                        </section>
+                    </div>
+                    <p class="case-note">A specialist profile in Omni stores a role and bounded instructions. Assigning one does not launch an agent or create campaign assets.</p>
+                </section>
+
+                <section class="case-section">
+                    <h2>Workflow</h2>
+                    <ol class="case-steps">
+                        <li>
+                            <div>
+                                <h3>Create the project context</h3>
+                                <p>Add the approved product description, brand guidelines, source references, required formats, and delivery constraints as titled context entries. Keep unapproved drafts and sensitive information out of the workspace.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Write a bounded task brief</h3>
+                                <p>Describe the three deliverables, their intended placements, required copy and assets, export requirements, and what the reviewer should check. Task edits create revisions, so the current instructions can be distinguished from earlier ones.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Assign a specialist profile</h3>
+                                <p>Select a registered profile with a relevant role and instructions. This records the assignment and its boundaries; it is not an active worker and does not execute the task.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Produce the assets outside Omni</h3>
+                                <p>The designer creates the banner and social assets in the tools the team already uses. Omni does not currently create, import, or edit design files, so the team must manage those files and review them in its existing workflow.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Use an MCP tool only when needed</h3>
+                                <p>If the team has a reachable HTTP-based MCP server for a relevant action, the operator can inspect its advertised tools and input fields, select the project, enter arguments, and review the call. Omni requires explicit acknowledgement before sending it. This step is optional; the project and task workflow does not depend on an MCP connection.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                <h3>Review the files and update the task</h3>
+                                <p>The reviewer checks the exported files against the approved copy, visual guidelines, dimensions, and delivery requirements using the team's design tools. If requirements change, the task brief can be revised in Omni. Automated creative quality checks are not implemented.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="case-section">
+                    <h2>Design choices: context and control</h2>
+                    <p>The workflow separates reusable project context from task-specific instructions. This information structure helps a person distinguish what applies across the campaign from what is particular to one deliverable or revision.</p>
+                    <p>Before an MCP call is sent, the operator can review the server, tool, project, and arguments. That review step supports informed action; it does not guarantee that a tool is safe. Afterward, the history records the response or error Omni actually received, rather than presenting an assumed success.</p>
+                </section>
+
+                <section class="case-section">
+                    <h2>What the tool-call record contains</h2>
+                    <p>When an MCP call is used, Omni writes a running record before sending the request. Afterward, it records the actual response or error and call details. A record helps explain what the browser sent; it does not prove that a remote side effect was rolled back or that a returned result is safe.</p>
+                    <div class="case-table-wrap">
+                        <table class="case-table">
+                            <caption>Fields captured for an MCP invocation</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Record detail</th>
+                                    <th scope="col">Why it matters</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Server and tool</th>
+                                    <td>Shows which registered endpoint and advertised tool received the call.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Project and arguments</th>
+                                    <td>Preserves the selected project and the JSON values supplied for the invocation.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Status, response or error, duration</th>
+                                    <td>Records the observed outcome and how long the browser waited.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="case-section">
+                    <h2>How to evaluate the workflow</h2>
+                    <p>A pilot should be judged by whether the process is clear and traceable, not by an assumed productivity gain. A reviewer should be able to answer these questions:</p>
+                    <ul class="case-checklist">
+                        <li>Can the team find the current task brief and distinguish it from earlier revisions?</li>
+                        <li>Is a profile assignment clearly different from a real agent run?</li>
+                        <li>Can the operator inspect the tool, project, and arguments before explicitly confirming a call?</li>
+                        <li>After a call, does the history show the actual response or error rather than simulated success?</li>
+                        <li>Can the team identify which work still happens outside Omni?</li>
+                    </ul>
+                    <p>If those checks fail, simplify the brief or the tool workflow before using the process for important work.</p>
+                </section>
+
+                <section class="case-section">
+                    <h2>Operating limits and risks</h2>
+                    <ul class="case-checklist">
+                        <li><strong>Local data:</strong> project context, tasks, profiles, and history are stored in the browser's local storage. They are not synced between devices, encrypted by Omni, or a tamper-proof compliance record. Browser data can be cleared or run out of space.</li>
+                        <li><strong>MCP connectivity:</strong> calls are browser-initiated and require a reachable endpoint with compatible CORS headers. Authentication setup and stdio transport are not supported.</li>
+                        <li><strong>Uncertain remote outcomes:</strong> a timeout or dropped connection does not tell the operator whether the server completed its action. Omni does not automatically retry; check the remote system before repeating a call.</li>
+                        <li><strong>Tool hints:</strong> server-provided read-only or destructive labels are informational, not guarantees. The operator remains responsible for understanding and confirming the action.</li>
+                        <li><strong>Unimplemented integrations:</strong> no AI provider is configured, Figma links are references only, and automated brand or export checks are not available.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section">
+                    <h2>Conclusion</h2>
+                    <p>In this example, Omni acts as a local place to organize project context and task revisions, plus a review step for explicitly confirmed MCP calls. It does not replace the designer, create files, verify campaign quality, or provide a connected AI agent. Those boundaries are part of the use case: the team can see what the product handles and keep responsibility for the rest.</p>
+                    <p>Read the <a href="omni-interface-progress.html">Omni build progress article</a> or visit the <a href="https://github.com/faressoula/omni-interface-suite">project repository</a> for the current implementation.</p>
+                </section>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <p>&copy; 2026 • Fares Soula</p>
+            <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const localStorageTheme = localStorage.getItem('theme');
+        const systemSettingDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const toggleButton = document.getElementById('theme-toggle');
+        function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
+        let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleButton.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme); currentTheme = newTheme;
+        });
+    </script>
+</body>
+</html>

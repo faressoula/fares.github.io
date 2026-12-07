@@ -10,8 +10,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Typography in the Age of High-Density Data - Fares Soula</title>
-    <meta name="description" content="Mathematical alignment, grid tracking, and typographic guidelines for systems rendering dense, real-time code environments.">
+    <title>Making Dense Data Easier to Read - Fares Soula</title>
+    <meta name="description" content="An information science and data typography perspective on helping people scan and compare dense screens.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
                 <a href="index.html">Home</a>
                 <a href="index.html#projects">Projects</a>
                 <a href="index.html#education">Education</a>
-                <a href="index.html#blog" class="active">Blog</a>
+                <a href="index.html#blog" class="active">Articles</a>
             </div>
         </div>
         <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
@@ -34,27 +34,89 @@
     <main class="content-container">
         <article class="blog-post">
             <header class="post-header">
-                <span class="post-meta">September 2024 / Typography & Systems</span>
-                <h1>Typography in the Age of High-Density Data</h1>
+                <span class="post-meta">September 2024 / Information Science &amp; Data Typography</span>
+                <h1>Making Dense Data Easier to Read</h1>
             </header>
             
             <div class="post-body">
-                <p>When user interfaces are engineered to display intense, rapidly refreshing data points directly alongside native computational models, the primary threat to the experience shifts entirely to cognitive exhaustion. When typography fails to properly balance layout density, the human eye instantly rejects the application system. The user loses their orientation within the data grid almost immediately.</p>
+                <p>Information Science considers how information is organized and presented so people can find and use it. On a data-heavy screen, tightly packed rows make it easy to lose your place or compare the wrong values. Type and spacing will not make the data simpler, but they can make it easier to follow.</p>
                 
-                <p>Managing this requires migrating away from traditional typeface scales used in standard marketing layouts. High-density interfaces require absolute mathematical precision in letter spacing, pixel tracking, and lineheight intervals. We must focus deeply on the structural mechanics of rendering geometry at miniature scales. Sub-pixel anti-aliasing details become critical foundations for extended screen interaction.</p>
+                <p>Start with a clear type size and enough line spacing to separate one row from the next. Align values that people need to compare, and use consistent labels so the eye can find the same kind of information in the same place. These small choices often matter more than a complicated grid.</p>
 
-                <p>When layout spaces become crowded with thousands of concurrent monitoring outputs, line height metrics cannot be left to automatic browser interpretations. A strict baseline layout grid must rule the composition to ensure character loops never collide with surrounding visual tokens. Every single glyph must possess a distinct footprint to maintain scannability during deep technical analysis tasks.</p>
+                <p>Monospaced type can help when characters need to line up, such as code or values with changing digits. It is not automatically easier to read for everything else. For longer labels and explanations, a regular proportional font is often more comfortable.</p>
                 
-                <p>To preserve reading stamina, typefaces must implement perfectly engineered x-height proportions and clear counterforms to ensure letters remain entirely distinct from neighboring mathematical symbols. Furthermore, spatial layout frameworks must conform to absolute 8pt grids to guarantee alignment across volatile screen resolutions. This spatial control ensures column boundaries map beautifully across any display technology.</p>
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Example table</span>
+                        <h2 class="diagram-heading">Align values people compare</h2>
+                    </figcaption>
+                    <div class="data-table-wrap">
+                        <table class="data-example">
+                            <caption>Illustrative values only</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Queue</th>
+                                    <th scope="col" class="numeric">Open items</th>
+                                    <th scope="col" class="numeric">Median (ms)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">A</th>
+                                    <td class="numeric">1,240</td>
+                                    <td class="numeric">2,501</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">B</th>
+                                    <td class="numeric">840</td>
+                                    <td class="numeric">1,960</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">C</th>
+                                    <td class="numeric">3,105</td>
+                                    <td class="numeric">3,048</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="diagram-note">Right-aligned, tabular numbers make the columns easier to scan; these are sample values, not project measurements.</p>
+                </figure>
+
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Type notation</span>
+                        <h2 class="diagram-heading">A small type scale for a data screen</h2>
+                    </figcaption>
+                    <div class="type-specimen">
+                        <div class="type-specimen-row">
+                            <code>12 / 16 px</code>
+                            <span>Column label</span>
+                            <strong class="type-label-example">OPEN ITEMS</strong>
+                        </div>
+                        <div class="type-specimen-row">
+                            <code>16 / 24 px</code>
+                            <span>Body text</span>
+                            <strong class="type-body-example">Last updated just now</strong>
+                        </div>
+                        <div class="type-specimen-row">
+                            <code>tabular</code>
+                            <span>Comparable values</span>
+                            <strong class="type-number-example">1,240 · 840 · 3,105</strong>
+                        </div>
+                    </div>
+                    <p class="diagram-note">Size / line-height are example tokens, not a universal rule. Check them against the real content and display.</p>
+                </figure>
+
+                <p>It is worth testing with real content, not just neat sample data. Long names, negative numbers, missing values, and narrow screens can all change how a layout reads. If everything only looks good with short labels and perfect values, the design is not ready.</p>
                 
-                <p>Ultimately, premium typography across complex software products isn't an artistic decoration. It is a vital engineering primitive. By approaching layout hierarchies with absolute discipline, we ensure complex information environments look clean, remain highly scannable, and become a pleasure to use over hours of deep operation. Design precision is directly linked to layout utility.</p>
+                <p>Good typography on a dense screen is easy to overlook, which is the point. People should be able to scan the information, compare what matters, and keep their place without having to think about the font.</p>
             </div>
         </article>
     </main>
 
     <footer class="footer-container">
         <div class="footer-content">
-            <p>&copy; 2026 • Designed with precision</p>
+            <p>&copy; 2026 • Fares Soula</p>
             <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
         </div>
     </footer>

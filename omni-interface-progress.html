@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55HCM04NMR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-55HCM04NMR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Omni: From Review Demo to a Local Workspace - Fares Soula</title>
+    <meta name="description" content="A human-centered look at building Omni's project workspace: organizing context, reviewing tool calls, and showing what the app can and cannot do.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="nav-container">
+        <div class="nav-left">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#education">Education</a>
+                <a href="index.html#blog" class="active">Articles</a>
+            </div>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="19.78"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+    </nav>
+
+    <main class="content-container">
+        <article class="blog-post">
+            <header class="post-header">
+                <span class="post-meta">December 2026 / HCI &amp; Product Engineering</span>
+                <h1>Building Omni: From Review Demo to a Local Workspace</h1>
+            </header>
+
+            <div class="post-body">
+                <p>Omni began as an agent-review demo. From a human-computer interaction perspective, a confidence score beside a proposed change was not enough: a person should be able to see what happened, inspect the result, and decide what to do next. That idea grew into a local workspace for creative projects.</p>
+
+                <aside class="case-study-reference" aria-label="Related case study">
+                    <span class="diagram-label">Worked example</span>
+                    <p>For a detailed, step-by-step scenario, read the <a href="omni-case-study.html">creative campaign workflow case study</a>. It separates the features Omni supports today from the work a person still needs to do.</p>
+                </aside>
+
+                <p>Each project can hold its guidelines, product requirements, references, and delivery constraints. Tasks have a brief and revision history, and can be assigned to a specialist profile with a role and bounded instructions. Keeping project context separate from each task brief helps show what applies to the whole project and what changes for a specific piece of work.</p>
+
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Project workflow</span>
+                        <h2 class="diagram-heading">Give each task enough context</h2>
+                    </figcaption>
+                    <ol class="diagram-steps">
+                        <li>
+                            <strong>Project context</strong>
+                            <span>Guidelines, requirements, references</span>
+                        </li>
+                        <li>
+                            <strong>Task brief</strong>
+                            <span>Deliverable, constraints, revisions</span>
+                        </li>
+                        <li>
+                            <strong>Specialist profile</strong>
+                            <span>Role and bounded instructions</span>
+                        </li>
+                    </ol>
+                    <p class="diagram-note">Assigning a profile organizes the task; it does not start an AI agent.</p>
+                </figure>
+
+                <p>I also built a browser-based MCP tool runner. It connects to a registered server, lists the tools it offers, and lets me prepare a call with a project and its arguments. Before anything is sent, Omni shows what will be called and asks for confirmation. It saves the request first, then records the actual response or error. If a connection drops, the app cannot know whether the remote tool already acted, so it does not silently retry.</p>
+
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Data boundary</span>
+                        <h2 class="diagram-heading">Local workspace; confirmed call to a server</h2>
+                    </figcaption>
+                    <div class="architecture-flow">
+                        <section class="architecture-node">
+                            <span class="diagram-label">In the browser</span>
+                            <h3>Omni workspace</h3>
+                            <p>Project data and audit history are saved locally.</p>
+                        </section>
+                        <div class="architecture-connector">
+                            <span>Confirmed request<br>Response or error</span>
+                            <span class="architecture-arrow" aria-hidden="true"></span>
+                        </div>
+                        <section class="architecture-node">
+                            <span class="diagram-label">External</span>
+                            <h3>Selected MCP server</h3>
+                            <p>Receives the tool call and returns its actual result.</p>
+                        </section>
+                    </div>
+                    <p class="diagram-note">The person confirms each call. Omni does not run an AI agent in the background.</p>
+                </figure>
+
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Tool call</span>
+                        <h2 class="diagram-heading">A person stays in the loop</h2>
+                    </figcaption>
+                    <ol class="diagram-steps">
+                        <li>
+                            <strong>Prepare</strong>
+                            <span>Choose a server, tool, project, and inputs</span>
+                        </li>
+                        <li>
+                            <strong>Review</strong>
+                            <span>Check the details before sending</span>
+                        </li>
+                        <li>
+                            <strong>Confirm</strong>
+                            <span>Explicitly approve the call</span>
+                        </li>
+                    </ol>
+                    <p class="diagram-note">Omni records the result or error in its local history. Calls are not automatically retried.</p>
+                </figure>
+
+                <p>Being clear about what is not built matters too. Omni does not connect to an AI provider or run agents yet; specialist profiles are saved instructions, not active bots. Figma URLs are references only—the app does not import or edit designs. I would rather show these limits than make a demo look more complete than it is.</p>
+
+                <div class="diagram-status" aria-label="Omni project status">
+                    <section>
+                        <h2>Working now</h2>
+                        <ul>
+                            <li>Project context and task revisions</li>
+                            <li>Human-reviewed MCP tool calls</li>
+                            <li>Local records of actions and outcomes</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2>Not connected yet</h2>
+                        <ul>
+                            <li>AI provider or agent execution</li>
+                            <li>Figma import or editing</li>
+                            <li>Automated creative quality checks</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <p>Building Omni connects interface questions to Information Science and systems engineering: how context is organized, how task changes are tracked, and what the software shows when a network call has an uncertain outcome. As I finish my Computer Science degree, I want to keep working on those foundations, especially in systems, data, and machine learning. The interface matters, but it depends on software that behaves clearly when things go right—and when they do not.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <p>&copy; 2026 • Fares Soula</p>
+            <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const localStorageTheme = localStorage.getItem('theme');
+        const systemSettingDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const toggleButton = document.getElementById('theme-toggle');
+        function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
+        let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleButton.addEventListener('click', () => {
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme); currentTheme = newTheme;
+        });
+    </script>
+</body>
+</html>
