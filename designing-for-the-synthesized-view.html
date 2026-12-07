@@ -11,8 +11,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Designing for the Synthesized View - Fares Soula</title>
-    <meta name="description" content="Exploring the structural product design parameters required when mapping real-time data onto spatial computing matrices.">
+    <title>Designing Interfaces for the Physical World - Fares Soula</title>
+    <meta name="description" content="A spatial HCI perspective on placing directions and information in a physical space without distracting from the surroundings.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
                 <a href="index.html">Home</a>
                 <a href="index.html#projects">Projects</a>
                 <a href="index.html#education">Education</a>
-                <a href="index.html#blog" class="active">Blog</a>
+                <a href="index.html#blog" class="active">Articles</a>
             </div>
         </div>
         <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
@@ -33,27 +33,72 @@
     <main class="content-container">
         <article class="blog-post">
             <header class="post-header">
-                <span class="post-meta">May 2025 / Spatial Computing</span>
-                <h1>Designing for the Synthesized View</h1>
+                <span class="post-meta">May 2025 / Spatial HCI &amp; Human Factors</span>
+                <h1>Designing Interfaces for the Physical World</h1>
             </header>
             
             <div class="post-body">
-                <p>Physical environments are increasingly viewed through a continuous digital filter. Whether navigating urban spaces using high density tracking systems or modeling environmental variables, the way we perceive reality is being synthesized with layers of predictive computational data. This is no longer standard augmented display technology; it is the production of a unified synthesized reality. Every physical layout becomes a potential interface surface area.</p>
+                <p>A map on a phone has a clear boundary: the screen. An interface placed in the space around us does not. It shares the view with streets, signs, people, and whatever else is happening nearby. In spatial HCI, the challenge is to support navigation without pulling too much attention away from the real scene.</p>
                 
-                <p>Designing interfaces for this synthesized viewpoint presents entirely new layout obstacles. Traditional screens offer clear, closed boundaries where the designer retains absolute authority over every aspect ratio and margin. Spatial environments do not possess borders. The real-world physical canvas is continuously fluctuating, completely volatile, and highly unpredictable. Shadows change, depth shifts, and user movement alters visual density instantly.</p>
+                <p>Directions are a good example. A turn prompt should be easy to spot when it matters, but it should not cover the street or stay in the way after the turn. The same goes for labels and points of interest: showing everything at once may look informative, but it leaves the person to sort through clutter while moving.</p>
 
-                <p>To design with real-world utility in this format, software must honor micro-navigation rules and spatial constraints. Information can no longer sit inside opaque, flat rectangular cards that block physical vision and degrade spatial awareness. Instead, UI elements must be deeply integrated into the structural lines of our physical reality. Text paths must anchor securely to structural boundaries, and tracking updates must display zero visual lag.</p>
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Example overlay</span>
+                        <h2 class="diagram-heading">Show the next turn, not the whole dashboard</h2>
+                    </figcaption>
+                    <svg class="spatial-illustration" viewBox="0 0 640 240" role="img" aria-labelledby="spatial-title spatial-description">
+                        <title id="spatial-title">A simple navigation prompt over a street view</title>
+                        <desc id="spatial-description">A route approaches an intersection, with one prompt that says turn right.</desc>
+                        <rect width="640" height="240" rx="8" fill="var(--border-color)"></rect>
+                        <path d="M30 188 H248 C278 188 296 170 296 140 V38" fill="none" stroke="var(--bg-color)" stroke-width="72" stroke-linecap="round"></path>
+                        <path d="M30 188 H248 C278 188 296 170 296 140 V38" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="8 8"></path>
+                        <circle cx="92" cy="188" r="10" fill="var(--text-primary)"></circle>
+                        <text x="74" y="160" fill="var(--text-primary)" font-size="12" font-family="Arial, sans-serif">YOU</text>
+                        <rect x="368" y="66" width="238" height="108" rx="10" fill="var(--bg-color)" stroke="var(--text-secondary)" stroke-opacity="0.35"></rect>
+                        <text x="390" y="103" fill="var(--text-secondary)" font-size="12" font-family="Arial, sans-serif" letter-spacing="1">NEXT TURN</text>
+                        <text x="390" y="142" fill="var(--text-primary)" font-size="24" font-weight="600" font-family="Arial, sans-serif">Turn right</text>
+                    </svg>
+                    <p class="diagram-note">A sketch of one useful prompt—not a claim about a finished navigation product.</p>
+                </figure>
+
+                <p>Movement makes the problem harder. If a label jitters as someone turns their head, it becomes difficult to read. If it stays fixed while the person moves, it can point to the wrong thing. The interface needs to keep its relationship to the place clear, and its text needs enough contrast to remain readable against changing backgrounds.</p>
+
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Information density</span>
+                        <h2 class="diagram-heading">One route, two ways to show it</h2>
+                    </figcaption>
+                    <div class="spatial-comparison">
+                        <section class="spatial-example">
+                            <h3>Several labels compete</h3>
+                            <div class="spatial-map spatial-map--busy" role="img" aria-label="Street illustration with cafe, parking, bus stop, and turn-right labels">
+                                <span class="map-chip map-chip--one">Cafe</span>
+                                <span class="map-chip map-chip--two">Parking</span>
+                                <span class="map-chip map-chip--three">Bus stop</span>
+                                <span class="map-chip map-chip--four">Turn right</span>
+                            </div>
+                        </section>
+                        <section class="spatial-example">
+                            <h3>Show the next action</h3>
+                            <div class="spatial-map spatial-map--focused" role="img" aria-label="Street illustration with one turn-right prompt">
+                                <span class="map-chip map-chip--focus">Turn right</span>
+                            </div>
+                        </section>
+                    </div>
+                    <p class="diagram-note">A conceptual comparison: nearby details can wait until they are useful.</p>
+                </figure>
                 
-                <p>Furthermore, we must account for changing environmental lighting conditions. An interface that looks crisp inside a dimly lit workspace will wash out completely under direct afternoon sunlight. This requires the software system to read real time lux values and recalculate color contrast levels dynamically. The typography weights must adjust smoothly to prevent blurring when mapped directly against complex background environments.</p>
+                <p>I think the useful question is not how much information can fit into the view, but what someone needs at that moment. A simple direction may be enough while walking; extra details can wait until the person stops or asks for them. The physical scene should stay easy to see.</p>
 
-                <p>This demands real-time rendering precision. Interface layers must parse surrounding spatial density, continuously map focal depths, and adjust their scale dynamically to preserve clarity. True utility means ensuring digital overlays feel as structural, native, and real as the brick and glass environments they illuminate. The final product must act as an enhancement to the world, rather than a visual distraction blocking our sight.</p>
+                <p>Designing for physical space is mostly a matter of restraint. Keep the important information legible, put it where it helps, and let the rest of the world remain the focus.</p>
             </div>
         </article>
     </main>
 
     <footer class="footer-container">
         <div class="footer-content">
-            <p>&copy; 2026 • Designed with precision</p>
+            <p>&copy; 2026 • Fares Soula</p>
             <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
         </div>
     </footer>
@@ -64,11 +109,9 @@
         const toggleButton = document.getElementById('theme-toggle');
         function getInitialTheme() { if (localStorageTheme) return localStorageTheme; return systemSettingDark.matches ? 'dark' : 'light'; }
         let currentTheme = getInitialTheme(); document.documentElement.setAttribute('data-theme', currentTheme);
-        toggleButton.innerText = currentTheme === 'dark' ? 'Light' : 'Dark';
         toggleButton.addEventListener('click', () => {
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', newTheme);
-            toggleButton.innerText = newTheme === 'dark' ? 'Light' : 'Dark';
             localStorage.setItem('theme', newTheme); currentTheme = newTheme;
         });
     </script>

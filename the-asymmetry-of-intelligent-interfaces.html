@@ -10,8 +10,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Asymmetry of Intelligent Interfaces - Fares Soula</title>
-    <meta name="description" content="An in-depth analysis of how conversational and generative models transform layout composition from fixed grids to adaptive, fluid layouts.">
+    <title>When Should an Interface Change? - Fares Soula</title>
+    <meta name="description" content="A human-computer interaction look at adapting AI-generated answers while keeping familiar interface controls predictable.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
                 <a href="index.html">Home</a>
                 <a href="index.html#projects">Projects</a>
                 <a href="index.html#education">Education</a>
-                <a href="index.html#blog" class="active">Blog</a>
+                <a href="index.html#blog" class="active">Articles</a>
             </div>
         </div>
         <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn">
@@ -34,27 +34,87 @@
     <main class="content-container">
         <article class="blog-post">
             <header class="post-header">
-                <span class="post-meta">July 2026 / Interface Design Philosophy</span>
-                <h1>The Asymmetry of Intelligent Interfaces</h1>
+                <span class="post-meta">July 2026 / HCI &amp; AI Interface Design</span>
+                <h1>When Should an Interface Change?</h1>
             </header>
             
             <div class="post-body">
-                <p>For decades, interface design has been bound by the absolute certainty of the static grid. Designers crafted structured pixel frameworks, engineering teams locked down specific input fields, and users adjusted their thinking to match the software layout. It was a symmetric contract: software provided a fixed container, and humans supplied the deliberate inputs. This visual predictability was comforting, but it established strict barriers around what software could communicate natively.</p>
-                
-                <p>Artificial intelligence completely shatters this symmetry. When an interface can predict intent, interpret natural language, and generate highly targeted structural data in real time, the concept of a rigid container becomes completely obsolete. The layout must adapt to the fluidity of the output rather than forcing the output to bend to a pre-built box. If a user requires a deeply technical mathematical graph at step three of an input task, the view shouldn't force them into a new modal workspace window; it should construct itself dynamically within the current viewport canvas.</p>
+                <p>Most interfaces are built around familiar shapes: a list, a form, a chart, a message. That works well when the information is predictable. AI-generated answers are less consistent. One request may call for a short explanation; another may be easier to understand as steps, a table, or a chart. From an HCI perspective, the format is part of the interaction: it should suit the task without making the rest of the interface unpredictable.</p>
 
-                <p>This structural behavior introduces what I define as the Asymmetric Interface. Instead of symmetric balance across uniform columns, layouts now require dynamic, intentional asymmetry. Visual hierarchy is no longer a permanent choice; it is a temporary condition determined by live context. Complex settings menus dissolve entirely, replaced by highly modular blocks that appear precisely when needed and disappear into the background the moment their utility ends. This reduces cognitive overhead and forces focus on what matters most.</p>
-                
-                <p>This fluidity forces us to rethink typography and alignment rules as well. When layout bounds expand and contract based on real time algorithmic summaries, type sizing and padding tokens must operate with extreme computational logic. Text components must reflow without breaking vertical alignment or causing chaotic pixel tracking variations. If the font scale is not bound to a mathematically robust architecture, rendering errors will degrade readability instantly.</p>
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">A practical design rule</span>
+                        <h2 class="diagram-heading">Keep the controls steady; adapt the answer</h2>
+                    </figcaption>
+                    <div class="diagram-status">
+                        <section>
+                            <h2>Keep steady</h2>
+                            <ul>
+                                <li>Navigation</li>
+                                <li>Primary actions</li>
+                                <li>Where the user is</li>
+                            </ul>
+                        </section>
+                        <section>
+                            <h2>Let the answer adapt</h2>
+                            <ul>
+                                <li>A short explanation</li>
+                                <li>Steps for a process</li>
+                                <li>A table for comparisons</li>
+                            </ul>
+                        </section>
+                    </div>
+                    <p class="diagram-note">Examples, not a rule for every product. The format should make the answer easier to use.</p>
+                </figure>
 
-                <p>As builders, our primary challenge changes fundamentally. We are no longer designing static pixels or predictable user flows. We are designing the underlying behavioral rules, algorithmic weights, and spatial parameters that allow an interface to restructure itself with complete precision. The interfaces of the future are not static paintings; they are fluid environments remaining entirely invisible until it matters most.</p>
+                <figure class="article-diagram">
+                    <figcaption>
+                        <span class="diagram-label">Example layout</span>
+                        <h2 class="diagram-heading">A familiar frame around a flexible answer</h2>
+                    </figcaption>
+                    <div class="interface-sketch">
+                        <aside class="sketch-nav">
+                            <strong>Workspace</strong>
+                            <span class="sketch-nav-item">Projects</span>
+                            <span class="sketch-nav-item">History</span>
+                        </aside>
+                        <div class="sketch-main">
+                            <div class="sketch-toolbar">
+                                <span>Current task</span>
+                                <span class="sketch-action">Review</span>
+                            </div>
+                            <div class="sketch-answer">
+                                <h3>Compare these options</h3>
+                                <div class="sketch-options">
+                                    <div>
+                                        <strong>Option A</strong>
+                                        <span>Lower cost</span>
+                                    </div>
+                                    <div>
+                                        <strong>Option B</strong>
+                                        <span>More capacity</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="diagram-note">The navigation and review action stay put; the answer gets a comparison layout. This is a design sketch, not a feature claim.</p>
+                </figure>
+                
+                <p>It is tempting to make the whole interface rearrange itself to match each answer. But constant change can make a product harder to use. People still need to know where they are, how to get back, and what will happen when they press a button. The layout can adapt without moving the basic controls around.</p>
+
+                <p>A practical approach is to keep the main structure steady and let the content change. A response could offer a table when comparing options, for example, while the navigation and actions stay in their usual places. The person using it should be able to tell what the system produced and choose whether to use it.</p>
+                
+                <p>There are also times when nothing needs to change. A short answer can stay a short answer; adding a new layout just because AI is involved does not make the experience better. The format should help people understand the result, not call attention to itself.</p>
+
+                <p>The design challenge is deciding what can adapt and what should stay put. Let the presentation fit the answer, keep important controls predictable, and make it easy to review or correct the result. That is more useful than making every screen feel different.</p>
             </div>
         </article>
     </main>
 
     <footer class="footer-container">
         <div class="footer-content">
-            <p>&copy; 2026 • Designed with precision</p>
+            <p>&copy; 2026 • Fares Soula</p>
             <p class="footer-contact">Contact: <a href="mailto:i@faressoula.com">i@faressoula.com</a></p>
         </div>
     </footer>
