@@ -1,2 +1,2 @@
 # fares.github.io
-# v0.1
+# v2.6.0
